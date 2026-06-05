@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Human Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="thermal-bg"></div>
+    
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon thermal-glow">👥</div>
+                <h1>Thermal Detect Pro</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="calibrateBtn" title="Calibrate">🎯</button>
+                <button class="btn-icon" id="settingsBtn" title="Settings">⚙️</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Primary Thermal Display -->
+        <section class="thermal-section">
+            <div class="thermal-canvas-wrapper">
+                <canvas id="thermalCanvas" class="thermal-canvas"></canvas>
+                <div class="thermal-overlay" id="thermalOverlay"></div>
+            </div>
+            
+            <div class="detection-panel">
+                <div class="panel-header">🌡️ THERMAL ANALYSIS</div>
+                
+                <div class="human-counter">
+                    <div class="counter-display">
+                        <div class="counter-icon">👥</div>
+                        <div class="counter-info">
+                            <div class="counter-value" id="humanCount">0</div>
+                            <div class="counter-label">Humans Detected</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vitals-grid">
+                    <div class="vital-card">
+                        <div class="vital-icon">❤️</div>
+                        <div class="vital-info">
+                            <div class="vital-label">Heart Rate</div>
+                            <div class="vital-value" id="heartRate">-- BPM</div>
+                            <div class="vital-status" id="heartStatus">Detecting...</div>
+                        </div>
+                    </div>
+
+                    <div class="vital-card">
+                        <div class="vital-icon">🌡️</div>
+                        <div class="vital-info">
+                            <div class="vital-label">Body Temp</div>
+                            <div class="vital-value" id="bodyTemp">--°C</div>
+                            <div class="vital-status" id="tempStatus">Normal</div>
+                        </div>
+                    </div>
+
+                    <div class="vital-card">
+                        <div class="vital-icon">🔥</div>
+                        <div class="vital-info">
+                            <div class="vital-label">Heat Level</div>
+                            <div class="vital-value" id="heatLevel">--</div>
+                            <div class="vital-status" id="heatStatus">Analyzing...</div>
+                        </div>
+                    </div>
+
+                    <div class="vital-card">
+                        <div class="vital-icon">📍</div>
+                        <div class="vital-info">
+                            <div class="vital-label">Movement</div>
+                            <div class="vital-value" id="movementSpeed">--</div>
+                            <div class="vital-status" id="movementStatus">Idle</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="human-list-section">
+                    <div class="section-header">Detected Humans</div>
+                    <div class="human-list" id="humanList">
+                        <div class="empty-state">No humans detected yet...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signal & Motion Analysis -->
+        <section class="analysis-section">
+            <div class="analysis-card">
+                <div class="card-header">📊 Signal Spectrum</div>
+                <div class="chart-wrapper">
+                    <canvas id="spectrumChart" width="600" height="200"></canvas>
+                </div>
+            </div>
+
+            <div class="analysis-card">
+                <div class="card-header">🎯 Motion Detection</div>
+                <div class="motion-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">Total Movements:</span>
+                        <span class="stat-value" id="totalMovements">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Avg Signal Variance:</span>
+                        <span class="stat-value" id="avgVariance">0.0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Detection Quality:</span>
+                        <div class="quality-bar-container">
+                            <div class="quality-bar">
+                                <div class="quality-fill" id="qualityFill" style="width: 85%"></div>
+                            </div>
+                            <span class="quality-percent">85%</span>
+                        </div>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">System Status:</span>
+                        <span class="stat-value status-active">● Active</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sensitivity Controls -->
+        <section class="controls-section">
+            <div class="control-card">
+                <div class="control-header">⚡ Sensitivity Settings</div>
+                
+                <div class="control-group">
+                    <div class="control-label">
+                        <label>Motion Threshold</label>
+                        <span class="value" id="thresholdDisplay">7.0</span>
+                    </div>
+                    <input type="range" id="thresholdSlider" min="2" max="20" value="7" step="0.5" class="slider">
+                    <div class="slider-labels">
+                        <span>Low</span>
+                        <span>High</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">
+                        <label>Signal Smoothing</label>
+                        <span class="value" id="smoothingDisplay">3</span>
+                    </div>
+                    <input type="range" id="smoothingSlider" min="1" max="10" value="3" step="1" class="slider">
+                    <div class="slider-labels">
+                        <span>Responsive</span>
+                        <span>Stable</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">
+                        <label>Thermal Sensitivity</label>
+                        <span class="value" id="thermalDisplay">8</span>
+                    </div>
+                    <input type="range" id="thermalSlider" min="1" max="15" value="8" step="1" class="slider">
+                    <div class="slider-labels">
+                        <span>Low</span>
+                        <span>High</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary full-width" id="calibrateSystemBtn">🎯 Calibrate System</button>
+            </div>
+        </section>
+
+        <!-- Real-time Events Log -->
+        <section class="logs-section">
+            <div class="logs-header">
+                <h2>📋 Real-Time Events</h2>
+                <button class="btn-small" id="clearLogsBtn">Clear Logs</button>
+            </div>
+            <div class="logs-container">
+                <div class="logs-empty" id="logsEmpty">
+                    <p>Monitoring... Waiting for activity</p>
+                </div>
+                <div class="logs-list" id="logsList"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Advanced Settings</h2>
+                <button class="modal-close" id="closeSettings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>Detection Mode</label>
+                    <select id="detectionMode" class="select-input">
+                        <option value="thermal">Thermal (Advanced)</option>
+                        <option value="variance">Variance-Based</option>
+                        <option value="derivative">Derivative-Based</option>
+                        <option value="adaptive">Adaptive ML</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label>Room Size</label>
+                    <select id="roomSize" class="select-input">
+                        <option value="small">Small (5x5m)</option>
+                        <option value="medium" selected>Medium (10x10m)</option>
+                        <option value="large">Large (20x20m)</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label>Update Interval (ms)</label>
+                    <input type="number" id="updateInterval" value="100" min="50" max="1000" class="text-input">
+                </div>
+
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="enableNotifications" checked>
+                        Motion Alerts
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="enableHeartRate" checked>
+                        Heart Rate Detection
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="enableThermal" checked>
+                        Thermal Overlay
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <label>Theme</label>
+                    <select id="themeSelect" class="select-input">
+                        <option value="thermal" selected>Thermal</option>
+                        <option value="dark">Dark Mode</option>
+                        <option value="light">Light Mode</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="saveSettings">Save Settings</button>
+                <button class="btn-secondary" id="cancelSettings">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calibration Modal -->
+    <div class="modal" id="calibrationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎯 System Calibration</h2>
+                <button class="modal-close" id="closeCalibration">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="calibration-content">
+                    <p>Calibrating thermal and motion sensors...</p>
+                    <div class="calibration-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="calibrationProgress" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text" id="calibrationText">0%</span>
+                    </div>
+                    <div class="calibration-steps">
+                        <div class="step" id="step1">
+                            <span class="step-icon">✓</span>
+                            <span>Detecting thermal baseline</span>
+                        </div>
+                        <div class="step" id="step2">
+                            <span class="step-icon">⊙</span>
+                            <span>Measuring signal noise</span>
+                        </div>
+                        <div class="step" id="step3">
+                            <span class="step-icon">⊙</span>
+                            <span>Optimizing sensitivity</span>
+                        </div>
+                        <div class="step" id="step4">
+                            <span class="step-icon">⊙</span>
+                            <span>Finalizing parameters</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Advanced Thermal & Human Detection System v3.5 | Real-time Bio-signal Analysis</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
